@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #efeee9;
+  --font-hn: 'Helvetica Neue ME', Helvetica, Arial, sans-serif;
+  --font-sans: 'Helvetica Neue ME', Helvetica, Arial, sans-serif;
+  --font-serif: 'Helvetica Neue ME', Helvetica, Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Helvetica Neue ME', Helvetica, Arial, sans-serif;
+  background-color: #0d0d0d;
+  color: #efeee9;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #efeee9;
+  color: #0d0d0d;
+}
+
+/* Keyframes */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+  will-change: transform;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes portraitEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(4vh) scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lineGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Hero entrance classes */
+.hero-anim-bg {
+  animation: fadeIn 1.2s ease-out 0s both;
+}
+
+.hero-anim-portrait {
+  animation: portraitEntrance 1.4s cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+}
+
+.hero-anim-marquee {
+  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 500ms both;
+}
+
+.hero-anim-brand {
+  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 800ms both;
+}
+
+.hero-anim-year {
+  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 900ms both;
+}
+
+.hero-anim-rule {
+  transform-origin: left;
+  animation: lineGrow 1.1s cubic-bezier(0.76, 0, 0.24, 1) 1200ms both;
+}
+
+.hero-anim-footer-left {
+  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1400ms both;
+}
+
+.hero-anim-footer-right {
+  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1550ms both;
+}
+
+.hero-fade-up {
+  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll reveal system */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
